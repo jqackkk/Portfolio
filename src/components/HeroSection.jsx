@@ -1,26 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/portfolioData';
 
 export default function HeroSection() {
-  const [mouse, setMouse] = useState({ x: 50, y: 40 });
-  const [hovered, setHovered] = useState(false);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMouse({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
-  };
-
   return (
     <section
       id="top"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       style={{
         paddingTop: 108,
         position: 'relative',
@@ -28,19 +14,6 @@ export default function HeroSection() {
         overflow: 'hidden',
       }}
     >
-      {/* Subtle slow-drifting + mouse-reactive Pantone 2010 Spring Aurora Mist */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          pointerEvents: 'none',
-          background: `radial-gradient(${hovered ? '680px' : '520px'} circle at ${mouse.x}% ${mouse.y}%, rgba(116,193,186,0.12), rgba(181,137,184,0.08) 32%, rgba(196,55,76,0.06) 58%, transparent 78%)`,
-          transition: 'background 0.45s ease-out',
-          zIndex: 0,
-        }}
-      />
-
       <div className="wrap">
         {/* Top Metadata Strip */}
         <div
@@ -61,7 +34,7 @@ export default function HeroSection() {
           </span>
         </div>
 
-        {/* Clean, Expansive Editorial Hero (No 3D Widget on Landing) */}
+        {/* Clean, Expansive Editorial Hero */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -132,7 +105,7 @@ export default function HeroSection() {
           borderBottom: '1px solid var(--line)',
           padding: '13px 0',
           overflow: 'hidden',
-          background: '#08090c',
+          background: 'rgba(8, 9, 12, 0.85)',
           position: 'relative',
           zIndex: 2,
         }}

@@ -7,50 +7,37 @@
   --line: rgba(242, 241, 236, 0.13);
   --line-strong: rgba(242, 241, 236, 0.28);
 
-  /* Pantone 2010 Spring Aurora Palette */
-  --p-turquoise: #74C1BA;
-  --p-coral-red: #C4374C;
-  --p-peach: #E69E8A;
-  --p-violet: #B589B8;
-  --p-taupe: #BDA494;
-  --p-yellow: #F4E67A;
-  --p-blue: #3E78BA;
-  --p-cream: #F7E5CD;
-  --p-olive: #8B906B;
-  --p-sand: #C0B9A0;
+  /* Live Aurora Orb Coordinates (updated at 60fps by AuroraEngine) */
+  --a1x: 18%; --a1y: 22%;
+  --a2x: 82%; --a2y: 28%;
+  --a3x: 52%; --a3y: 78%;
+  --a4x: 24%; --a4y: 68%;
+  --a5x: 74%; --a5y: 66%;
+  --a6x: 48%; --a6y: 35%;
+  --a7x: 34%; --a7y: 16%;
+  --a8x: 64%; --a8y: 48%;
+  --a9x: 16%; --a9y: 46%;
+  --a10x: 84%; --a10y: 52%;
+  --mx: 50%; --my: 50%;
 
-  --aurora-gradient: linear-gradient(
-    125deg,
-    #74C1BA 0%,
-    #3E78BA 11%,
-    #B589B8 22%,
-    #C4374C 33%,
-    #E69E8A 44%,
-    #F4E67A 55%,
-    #8B906B 66%,
-    #BDA494 77%,
-    #F7E5CD 88%,
-    #C0B9A0 94%,
-    #74C1BA 100%
-  );
+  /* Non-linear, viewport-synced 10-color Pantone 2010 Spring Aurora Mesh */
+  --aurora-mesh:
+    radial-gradient(56vw 56vh at var(--a1x) var(--a1y), rgba(116, 193, 186, 0.94), transparent 72%),
+    radial-gradient(54vw 54vh at var(--a2x) var(--a2y), rgba(62, 120, 186, 0.92), transparent 72%),
+    radial-gradient(58vw 58vh at var(--a3x) var(--a3y), rgba(196, 55, 76, 0.92), transparent 72%),
+    radial-gradient(56vw 56vh at var(--a4x) var(--a4y), rgba(181, 137, 184, 0.94), transparent 72%),
+    radial-gradient(54vw 54vh at var(--a5x) var(--a5y), rgba(244, 230, 122, 0.92), transparent 72%),
+    radial-gradient(52vw 52vh at var(--a6x) var(--a6y), rgba(230, 158, 138, 0.90), transparent 72%),
+    radial-gradient(50vw 50vh at var(--a7x) var(--a7y), rgba(139, 144, 107, 0.88), transparent 72%),
+    radial-gradient(55vw 55vh at var(--a8x) var(--a8y), rgba(247, 229, 205, 0.90), transparent 72%),
+    radial-gradient(52vw 52vh at var(--a9x) var(--a9y), rgba(189, 164, 148, 0.88), transparent 72%),
+    radial-gradient(54vw 54vh at var(--a10x) var(--a10y), rgba(192, 185, 160, 0.88), transparent 72%),
+    linear-gradient(135deg, #BDA494, #F7E5CD, #74C1BA);
 
-  --aurora-border: rgba(116, 193, 186, 0.55);
   --font-display: 'Syne', sans-serif;
   --font-serif: 'Instrument Serif', serif;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-}
-
-@keyframes auroraDrift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
 }
 
 * {
@@ -74,6 +61,7 @@ body {
   min-height: 100vh;
 }
 
+/* Subtle architectural grid */
 body::before {
   content: '';
   position: fixed;
@@ -84,6 +72,20 @@ body::before {
     linear-gradient(to right, rgba(242, 241, 236, 0.03) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(242, 241, 236, 0.03) 1px, transparent 1px);
   background-size: 96px 96px;
+}
+
+/* Soft ambient synced Aurora mist across the dark canvas */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--aurora-mesh);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+  opacity: 0.13;
+  filter: blur(48px) saturate(1.15);
 }
 
 ::selection {
@@ -128,33 +130,31 @@ body::before {
   color: var(--ink-dim);
 }
 
-/* Aurora Gradient Utilities — Slow Drift + Hover Morph */
+/* Synced Global Non-Linear Aurora Elements */
 .aurora-text {
-  background-image: var(--aurora-gradient);
-  background-size: 360% 360%;
+  background-image: var(--aurora-mesh);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: auroraDrift 22s ease-in-out infinite;
-  transition: background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  transition: filter 0.35s ease;
 }
 
 .aurora-text:hover,
 [data-interactive="true"]:hover .aurora-text {
-  background-size: 165% 165%;
-  filter: saturate(1.3) brightness(1.12);
+  filter: saturate(1.35) brightness(1.15);
 }
 
 .aurora-bg {
-  background-image: var(--aurora-gradient);
-  background-size: 340% 340%;
-  animation: auroraDrift 22s ease-in-out infinite;
-  transition: background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+  background-image: var(--aurora-mesh);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
+  transition: filter 0.35s ease;
 }
 
 .aurora-bg:hover {
-  background-size: 160% 160%;
-  filter: saturate(1.28) brightness(1.1);
+  filter: saturate(1.3) brightness(1.1);
 }
 
 .volt-tag {
@@ -165,18 +165,17 @@ body::before {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  background-image: var(--aurora-gradient);
-  background-size: 360% 360%;
+  background-image: var(--aurora-mesh);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: auroraDrift 22s ease-in-out infinite;
-  transition: background-size 0.6s ease, filter 0.4s ease;
+  transition: filter 0.35s ease;
 }
 
 .volt-tag:hover {
-  background-size: 170% 170%;
-  filter: saturate(1.3) brightness(1.15);
+  filter: saturate(1.35) brightness(1.15);
 }
 
 .editorial-h2 {
@@ -196,16 +195,16 @@ body::before {
   text-transform: none;
 }
 
-/* Aurora Action Buttons — Slow Drift + Morphing Hover */
+/* Synced Aurora Action Buttons */
 .btn-volt {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 13px 22px;
-  background-image: var(--aurora-gradient);
-  background-size: 320% 320%;
-  animation: auroraDrift 20s ease-in-out infinite;
+  background-image: var(--aurora-mesh);
+  background-size: 100vw 100vh;
+  background-attachment: fixed;
   color: #060608;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -217,14 +216,12 @@ body::before {
   cursor: pointer;
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-    background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 0.45s ease,
-    box-shadow 0.45s ease;
+    filter 0.35s ease,
+    box-shadow 0.4s ease;
 }
 
 .btn-volt:hover {
   transform: translateY(-2px);
-  background-size: 150% 150%;
   filter: saturate(1.32) brightness(1.08);
   box-shadow:
     0 10px 30px -8px rgba(116, 193, 186, 0.45),
