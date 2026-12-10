@@ -6,12 +6,51 @@
   --ink-muted: #52555c;
   --line: rgba(242, 241, 236, 0.13);
   --line-strong: rgba(242, 241, 236, 0.28);
-  --volt: #d4ff00;
-  --signal: #ff4d00;
+
+  /* Pantone 2010 Spring Aurora Palette */
+  --p-turquoise: #74C1BA;
+  --p-coral-red: #C4374C;
+  --p-peach: #E69E8A;
+  --p-violet: #B589B8;
+  --p-taupe: #BDA494;
+  --p-yellow: #F4E67A;
+  --p-blue: #3E78BA;
+  --p-cream: #F7E5CD;
+  --p-olive: #8B906B;
+  --p-sand: #C0B9A0;
+
+  --aurora-gradient: linear-gradient(
+    125deg,
+    #74C1BA 0%,
+    #3E78BA 11%,
+    #B589B8 22%,
+    #C4374C 33%,
+    #E69E8A 44%,
+    #F4E67A 55%,
+    #8B906B 66%,
+    #BDA494 77%,
+    #F7E5CD 88%,
+    #C0B9A0 94%,
+    #74C1BA 100%
+  );
+
+  --aurora-border: rgba(116, 193, 186, 0.55);
   --font-display: 'Syne', sans-serif;
   --font-serif: 'Instrument Serif', serif;
   --font-sans: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+@keyframes auroraDrift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 * {
@@ -35,7 +74,6 @@ body {
   min-height: 100vh;
 }
 
-/* Subtle architectural noise + hairline grid */
 body::before {
   content: '';
   position: fixed;
@@ -49,7 +87,7 @@ body::before {
 }
 
 ::selection {
-  background: var(--volt);
+  background: #74C1BA;
   color: #060608;
 }
 
@@ -63,7 +101,7 @@ body::before {
   background: var(--line-strong);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--volt);
+  background: #74C1BA;
 }
 
 .wrap {
@@ -90,6 +128,35 @@ body::before {
   color: var(--ink-dim);
 }
 
+/* Aurora Gradient Utilities — Slow Drift + Hover Morph */
+.aurora-text {
+  background-image: var(--aurora-gradient);
+  background-size: 360% 360%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: auroraDrift 22s ease-in-out infinite;
+  transition: background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.aurora-text:hover,
+[data-interactive="true"]:hover .aurora-text {
+  background-size: 165% 165%;
+  filter: saturate(1.3) brightness(1.12);
+}
+
+.aurora-bg {
+  background-image: var(--aurora-gradient);
+  background-size: 340% 340%;
+  animation: auroraDrift 22s ease-in-out infinite;
+  transition: background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.aurora-bg:hover {
+  background-size: 160% 160%;
+  filter: saturate(1.28) brightness(1.1);
+}
+
 .volt-tag {
   display: inline-flex;
   align-items: center;
@@ -98,7 +165,18 @@ body::before {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--volt);
+  background-image: var(--aurora-gradient);
+  background-size: 360% 360%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: auroraDrift 22s ease-in-out infinite;
+  transition: background-size 0.6s ease, filter 0.4s ease;
+}
+
+.volt-tag:hover {
+  background-size: 170% 170%;
+  filter: saturate(1.3) brightness(1.15);
 }
 
 .editorial-h2 {
@@ -118,13 +196,16 @@ body::before {
   text-transform: none;
 }
 
-/* Sharp Brutalist-Refined Action Buttons */
+/* Aurora Action Buttons — Slow Drift + Morphing Hover */
 .btn-volt {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 13px 22px;
-  background: var(--volt);
+  background-image: var(--aurora-gradient);
+  background-size: 320% 320%;
+  animation: auroraDrift 20s ease-in-out infinite;
   color: #060608;
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -132,15 +213,22 @@ body::before {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--volt);
+  border: 1px solid rgba(247, 229, 205, 0.35);
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-size 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s ease,
+    box-shadow 0.45s ease;
 }
 
 .btn-volt:hover {
-  background: transparent;
-  color: var(--volt);
   transform: translateY(-2px);
+  background-size: 150% 150%;
+  filter: saturate(1.32) brightness(1.08);
+  box-shadow:
+    0 10px 30px -8px rgba(116, 193, 186, 0.45),
+    0 0 24px -6px rgba(196, 55, 76, 0.38);
 }
 
 .btn-wire {
@@ -158,12 +246,17 @@ body::before {
   text-decoration: none;
   border: 1px solid var(--line-strong);
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.35s ease,
+    color 0.35s ease,
+    background 0.45s ease,
+    transform 0.22s ease;
 }
 
 .btn-wire:hover {
-  border-color: var(--volt);
-  color: var(--volt);
+  border-color: #74C1BA;
+  color: #F7E5CD;
+  background: linear-gradient(125deg, rgba(116, 193, 186, 0.12), rgba(196, 55, 76, 0.12), rgba(244, 230, 122, 0.1));
   transform: translateY(-2px);
 }
 

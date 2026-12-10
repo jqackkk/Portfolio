@@ -25,7 +25,7 @@ export default function AppsSection() {
               [01] // INDEX OF SYSTEMS &amp; APPS
             </div>
             <h2 className="editorial-h2">
-              SELECTED <span className="editorial-serif" style={{ color: 'var(--volt)' }}>works</span>
+              SELECTED <span className="editorial-serif aurora-text">works</span>
             </h2>
           </div>
           <span className="spec-label">HOVER OR SELECT ROW TO MORPH 3D SPECIMEN</span>
@@ -57,8 +57,10 @@ export default function AppsSection() {
                     borderBottom: '1px solid var(--line)',
                     padding: '22px 16px',
                     cursor: 'pointer',
-                    background: isSel ? 'rgba(212, 255, 0, 0.06)' : 'transparent',
-                    borderLeft: isSel ? '3px solid var(--volt)' : '3px solid transparent',
+                    background: isSel
+                      ? 'linear-gradient(125deg, rgba(116,193,186,0.08), rgba(181,137,184,0.06), rgba(196,55,76,0.05))'
+                      : 'transparent',
+                    borderLeft: isSel ? '3px solid #74C1BA' : '3px solid transparent',
                     transition: 'background 0.2s ease, border-color 0.2s ease',
                   }}
                 >
@@ -73,21 +75,23 @@ export default function AppsSection() {
                   >
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
                       <span
+                        className={isSel ? 'aurora-text' : undefined}
                         style={{
                           fontFamily: 'var(--font-mono)',
                           fontSize: '0.75rem',
-                          color: isSel ? 'var(--volt)' : 'var(--ink-muted)',
+                          color: isSel ? undefined : 'var(--ink-muted)',
                         }}
                       >
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <h3
+                        className={isSel ? 'aurora-text' : undefined}
                         style={{
                           fontFamily: 'var(--font-display)',
                           fontSize: '1.45rem',
                           fontWeight: 800,
                           letterSpacing: '-0.02em',
-                          color: isSel ? 'var(--volt)' : 'var(--ink)',
+                          color: isSel ? undefined : 'var(--ink)',
                         }}
                       >
                         {proj.title}
@@ -100,8 +104,9 @@ export default function AppsSection() {
                       rel="noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Open ${proj.title}`}
+                      className={isSel ? 'aurora-text' : undefined}
                       style={{
-                        color: isSel ? 'var(--volt)' : 'var(--ink-dim)',
+                        color: isSel ? undefined : 'var(--ink-dim)',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: 4,
@@ -155,7 +160,7 @@ export default function AppsSection() {
                 background: '#08090c',
               }}
             >
-              <div className="spec-label" style={{ color: 'var(--volt)', marginBottom: 8 }}>
+              <div className="spec-label aurora-text" style={{ marginBottom: 8 }}>
                 {selected.org} · {selected.role}
               </div>
               <p

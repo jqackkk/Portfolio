@@ -88,7 +88,7 @@ export default function WebGLDitherStage({
     keyLight.position.set(4, 5, 5);
     scene.add(keyLight);
 
-    const rimLight = new THREE.PointLight(0xd4ff00, 3.2, 20);
+    const rimLight = new THREE.PointLight(0x74c1ba, 3.2, 20);
     rimLight.position.set(-4, -3, 3);
     scene.add(rimLight);
 
@@ -100,7 +100,7 @@ export default function WebGLDitherStage({
       roughness: 0.22,
     });
     const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xd4ff00,
+      color: 0x74c1ba,
       wireframe: true,
       transparent: true,
       opacity: 0.78,
@@ -222,7 +222,13 @@ export default function WebGLDitherStage({
             const ch = ASCII_CHARS[charIdx];
             if (ch === ' ') continue;
 
-            asciiCtx.fillStyle = lum > 0.62 ? '#d4ff00' : lum > 0.34 ? '#f2f1ec' : '#6c7078';
+            const auroraStops = ['#74C1BA', '#C4374C', '#E69E8A', '#B589B8', '#F4E67A', '#3E78BA'];
+            asciiCtx.fillStyle =
+              lum > 0.62
+                ? auroraStops[(x + y) % auroraStops.length]
+                : lum > 0.34
+                  ? '#f2f1ec'
+                  : '#6c7078';
             asciiCtx.fillText(ch, x * cellW, y * cellH);
           }
         }
@@ -285,6 +291,7 @@ export default function WebGLDitherStage({
     >
       {/* Top-left Spec HUD */}
       <div
+        className="aurora-text"
         style={{
           position: 'absolute',
           top: 10,
@@ -293,8 +300,8 @@ export default function WebGLDitherStage({
           fontFamily: 'var(--font-mono)',
           fontSize: '0.68rem',
           letterSpacing: '0.12em',
-          color: 'var(--volt)',
-          background: 'rgba(6, 6, 8, 0.86)',
+          fontWeight: 700,
+          backgroundColor: 'rgba(6, 6, 8, 0.86)',
           border: '1px solid var(--line)',
           padding: '4px 9px',
           pointerEvents: 'none',
@@ -326,14 +333,16 @@ export default function WebGLDitherStage({
               key={m.id}
               type="button"
               onClick={() => setMode(m.id)}
+              className={active ? 'aurora-bg' : undefined}
               style={{
                 padding: '4px 9px',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.68rem',
                 letterSpacing: '0.1em',
-                border: `1px solid ${active ? 'var(--volt)' : 'var(--line)'}`,
-                background: active ? 'var(--volt)' : 'rgba(6,6,8,0.85)',
+                border: `1px solid ${active ? 'rgba(247, 229, 205, 0.45)' : 'var(--line)'}`,
+                background: active ? undefined : 'rgba(6,6,8,0.85)',
                 color: active ? '#060608' : 'var(--ink-dim)',
+                fontWeight: active ? 700 : 400,
                 cursor: 'pointer',
               }}
             >
@@ -378,7 +387,7 @@ export default function WebGLDitherStage({
         }}
       >
         <span>DRAG TO ORBIT · CLICK TO MORPH</span>
-        <span style={{ color: hovered ? 'var(--volt)' : 'var(--ink-dim)' }}>
+        <span className={hovered ? 'aurora-text' : undefined} style={{ color: hovered ? undefined : 'var(--ink-dim)' }}>
           {hovered ? 'SIGNAL // ACTIVE' : 'SIGNAL // IDLE'}
         </span>
       </div>

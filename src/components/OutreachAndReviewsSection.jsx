@@ -38,7 +38,7 @@ export default function OutreachAndReviewsSection() {
               [05] // COMMUNITY OUTREACH · JASPER, FL
             </div>
             <h2 className="editorial-h2">
-              LOCAL <span className="editorial-serif" style={{ color: 'var(--volt)' }}>impact</span>
+              LOCAL <span className="editorial-serif aurora-text">impact</span>
             </h2>
           </div>
 
@@ -70,7 +70,7 @@ export default function OutreachAndReviewsSection() {
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--volt)' }}>
+                  <span className="aurora-text" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', fontWeight: 700 }}>
                     [{item.tag.toUpperCase()}]
                   </span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--ink-dim)' }}>
@@ -106,7 +106,7 @@ export default function OutreachAndReviewsSection() {
                 [06] // REVIEWS &amp; ENDORSEMENTS
               </div>
               <h2 className="editorial-h2">
-                FIELD <span className="editorial-serif" style={{ color: 'var(--volt)' }}>feedback</span>
+                FIELD <span className="editorial-serif aurora-text">feedback</span>
               </h2>
             </div>
 
@@ -127,7 +127,7 @@ export default function OutreachAndReviewsSection() {
               style={{
                 marginBottom: 28,
                 padding: 24,
-                border: '1px solid var(--volt)',
+                border: '1px solid #74C1BA',
                 background: '#08090c',
                 display: 'grid',
                 gap: 14,
@@ -197,7 +197,7 @@ export default function OutreachAndReviewsSection() {
                   gap: 18,
                 }}
               >
-                <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--volt)' }}>
+                <div className="aurora-text" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700 }}>
                   ★★★★★ // LOG_{String(idx + 1).padStart(2, '0')}
                 </div>
                 <p

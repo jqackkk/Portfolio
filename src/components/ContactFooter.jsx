@@ -28,7 +28,7 @@ export default function ContactFooter() {
               [07] // DIRECT TRANSMISSION
             </div>
             <h2 className="editorial-h2">
-              LET&apos;S BUILD <span className="editorial-serif" style={{ color: 'var(--volt)' }}>together</span>
+              LET&apos;S BUILD <span className="editorial-serif aurora-text">together</span>
             </h2>
           </div>
 

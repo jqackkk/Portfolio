@@ -53,13 +53,13 @@ export default function Navbar() {
       }}
     >
       <motion.div
+        className="aurora-bg"
         style={{
           position: 'absolute',
           bottom: 0,
           left: 0,
           right: 0,
           height: 2,
-          background: 'var(--volt)',
           transformOrigin: '0%',
           scaleX,
         }}
@@ -91,10 +91,10 @@ export default function Navbar() {
           }}
         >
           <span
+            className="aurora-bg"
             style={{
               width: 8,
               height: 8,
-              background: 'var(--volt)',
               display: 'inline-block',
               flexShrink: 0,
             }}
@@ -105,7 +105,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+        <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
           {navLinks.map((item) => (
             <a
               key={item.href}
@@ -118,7 +118,7 @@ export default function Navbar() {
                 textDecoration: 'none',
                 transition: 'color 0.18s ease',
               }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--volt)')}
+              onMouseEnter={(e) => (e.currentTarget.style.color = '#74C1BA')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--ink-dim)')}
             >
               <span style={{ color: 'var(--ink-muted)', marginRight: 4 }}>{item.code}/</span>
@@ -182,7 +182,7 @@ export default function Navbar() {
       )}
 
       <style>{`
-        @media (max-width: 1180px) {
+        @media (max-width: 1340px) {
           .hud-coords { display: none; }
         }
         @media (max-width: 860px) {

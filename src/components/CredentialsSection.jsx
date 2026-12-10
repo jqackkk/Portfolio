@@ -11,7 +11,7 @@ export default function CredentialsSection() {
             [04] // VERIFIED CERTIFICATES &amp; HOLLAND CODE
           </div>
           <h2 className="editorial-h2">
-            CREDENTIALS &amp; <span className="editorial-serif" style={{ color: 'var(--volt)' }}>mindset</span>
+            CREDENTIALS &amp; <span className="editorial-serif aurora-text">mindset</span>
           </h2>
         </div>
 
@@ -44,7 +44,7 @@ export default function CredentialsSection() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--volt)' }}>
+                <span className="aurora-text" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', fontWeight: 700 }}>
                   CERT_0{i + 1}
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--ink-dim)' }}>
@@ -78,7 +78,7 @@ export default function CredentialsSection() {
           }}
         >
           <div style={{ maxWidth: 520 }}>
-            <div className="spec-label" style={{ color: 'var(--volt)', marginBottom: 8 }}>
+            <div className="spec-label aurora-text" style={{ marginBottom: 8 }}>
               FOCUS 2 PERSONALITY &amp; VALUES ASSESSMENT
             </div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: 8 }}>
@@ -100,11 +100,11 @@ export default function CredentialsSection() {
                 }}
               >
                 <div
+                  className="aurora-text"
                   style={{
                     fontFamily: 'var(--font-display)',
                     fontSize: '1.8rem',
                     fontWeight: 800,
-                    color: 'var(--volt)',
                   }}
                 >
                   {item.code}

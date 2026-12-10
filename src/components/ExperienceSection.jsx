@@ -11,7 +11,7 @@ export default function ExperienceSection() {
             [03] // FIELD &amp; ACADEMIC DOSSIER
           </div>
           <h2 className="editorial-h2">
-            EXPERIENCE &amp; <span className="editorial-serif" style={{ color: 'var(--volt)' }}>neurology</span>
+            EXPERIENCE &amp; <span className="editorial-serif aurora-text">neurology</span>
           </h2>
         </div>
 
@@ -52,7 +52,7 @@ export default function ExperienceSection() {
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem' }}>
                       {job.role}
                     </h3>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--volt)' }}>
+                    <span className="aurora-text" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 600 }}>
                       {job.period}
                     </span>
                   </div>
@@ -117,7 +117,7 @@ export default function ExperienceSection() {
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
                       {edu.degree}
                     </h3>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', color: 'var(--volt)' }}>
+                    <span className="aurora-text" style={{ fontFamily: 'var(--font-mono)', fontSize: '0.74rem', fontWeight: 600 }}>
                       {edu.period}
                     </span>
                   </div>

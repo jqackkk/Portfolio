@@ -48,7 +48,7 @@ export default function CrosshairCursor() {
         style={{
           width: active ? 34 : 20,
           height: active ? 34 : 20,
-          border: `1px solid ${active ? '#d4ff00' : 'rgba(242,241,236,0.45)'}`,
+          border: `1px solid ${active ? '#74C1BA' : 'rgba(242,241,236,0.45)'}`,
           borderRadius: active ? '50%' : '0px',
           transition: 'width 0.16s ease, height 0.16s ease, border-radius 0.16s ease, border-color 0.16s ease',
           display: 'flex',
@@ -57,10 +57,10 @@ export default function CrosshairCursor() {
         }}
       >
         <div
+          className="aurora-bg"
           style={{
-            width: 3,
-            height: 3,
-            background: '#d4ff00',
+            width: 4,
+            height: 4,
           }}
         />
       </div>

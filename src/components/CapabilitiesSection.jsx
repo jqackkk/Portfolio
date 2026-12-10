@@ -29,7 +29,7 @@ export default function CapabilitiesSection() {
               [02] // TECHNICAL &amp; LINGUISTIC MATRIX
             </div>
             <h2 className="editorial-h2">
-              19 LANGUAGES. <span className="editorial-serif" style={{ color: 'var(--volt)' }}>3 tongues.</span>
+              19 LANGUAGES. <span className="editorial-serif aurora-text">3 tongues.</span>
             </h2>
           </div>
 
@@ -41,13 +41,14 @@ export default function CapabilitiesSection() {
                   key={g}
                   type="button"
                   onClick={() => setSelectedGroup(g)}
+                  className={active ? 'aurora-bg' : undefined}
                   style={{
                     padding: '7px 12px',
                     fontFamily: 'var(--font-mono)',
                     fontSize: '0.7rem',
                     letterSpacing: '0.08em',
-                    border: `1px solid ${active ? 'var(--volt)' : 'var(--line)'}`,
-                    background: active ? 'var(--volt)' : 'transparent',
+                    border: `1px solid ${active ? 'rgba(247, 229, 205, 0.45)' : 'var(--line)'}`,
+                    background: active ? undefined : 'transparent',
                     color: active ? '#060608' : 'var(--ink-dim)',
                     fontWeight: active ? 700 : 400,
                     cursor: 'pointer',
@@ -79,7 +80,7 @@ export default function CapabilitiesSection() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.25, delay: i * 0.015 }}
-              whileHover={{ backgroundColor: 'rgba(212, 255, 0, 0.08)' }}
+              whileHover={{ backgroundColor: 'rgba(116, 193, 186, 0.08)' }}
               style={{
                 padding: '18px 16px',
                 borderRight: '1px solid var(--line)',
@@ -110,10 +111,11 @@ export default function CapabilitiesSection() {
                 {lang.name}
               </span>
               <span
+                className="aurora-text"
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.68rem',
-                  color: 'var(--volt)',
+                  fontWeight: 600,
                 }}
               >
                 {lang.group}
@@ -131,7 +133,7 @@ export default function CapabilitiesSection() {
           }}
         >
           <div style={{ border: '1px solid var(--line)', padding: 28, background: '#08090c' }}>
-            <div className="spec-label" style={{ color: 'var(--volt)', marginBottom: 18 }}>
+            <div className="spec-label aurora-text" style={{ marginBottom: 18 }}>
               SPOKEN &amp; CONSTRUCTED LANGUAGES
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -148,15 +150,15 @@ export default function CapabilitiesSection() {
                   }}
                 >
                   <div
+                    className="aurora-text"
                     style={{
                       height: 48,
-                      border: '1px solid var(--volt)',
+                      border: '1px solid rgba(116, 193, 186, 0.5)',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       fontFamily: 'var(--font-mono)',
                       fontWeight: 700,
-                      color: 'var(--volt)',
                       fontSize: '0.95rem',
                     }}
                   >
@@ -186,7 +188,7 @@ export default function CapabilitiesSection() {
           </div>
 
           <div style={{ border: '1px solid var(--line)', padding: 28, background: '#08090c' }}>
-            <div className="spec-label" style={{ color: 'var(--volt)', marginBottom: 18 }}>
+            <div className="spec-label aurora-text" style={{ marginBottom: 18 }}>
               FOCUS 2 CAREER READINESS TELEMETRY (OCT 2026)
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -202,7 +204,7 @@ export default function CapabilitiesSection() {
                     }}
                   >
                     <span>{c.name.toUpperCase()}</span>
-                    <span style={{ color: 'var(--volt)' }}>{c.score}%</span>
+                    <span className="aurora-text" style={{ fontWeight: 700 }}>{c.score}%</span>
                   </div>
                   <div
                     style={{
@@ -216,9 +218,10 @@ export default function CapabilitiesSection() {
                       whileInView={{ width: `${c.score}%` }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.85, ease: 'easeOut' }}
+                      className={c.score === 100 ? 'aurora-bg' : undefined}
                       style={{
                         height: '100%',
-                        background: c.score === 100 ? 'var(--volt)' : 'var(--ink)',
+                        background: c.score === 100 ? undefined : 'var(--ink)',
                       }}
                     />
                   </div>
