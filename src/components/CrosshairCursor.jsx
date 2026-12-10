@@ -1,25 +1,48 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**
- * Precision engineering crosshair HUD cursor that displays live viewport coordinates
- * and expands when hovering interactive targets.
+ * Hardware-accelerated precision crosshair HUD cursor.
+ * Updates transform directly via DOM ref (zero React re-renders on mousemove).
  */
 export default function CrosshairCursor() {
-  const [pos, setPos] = useState({ x: -100, y: -100 });
-  const [active, setActive] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const wrapRef = useRef(null);
+  const boxRef = useRef(null);
+  const coordsRef = useRef(null);
 
   useEffect(() => {
+    const wrap = wrapRef.current;
+    const box = boxRef.current;
+    const coords = coordsRef.current;
+    if (!wrap || !box || !coords) return;
+
     const onMove = (e) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      setVisible(true);
+      const x = e.clientX;
+      const y = e.clientY;
+      wrap.style.opacity = '1';
+      wrap.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      coords.textContent = `${Math.round(x)},${Math.round(y)}`;
+
       const target = e.target;
       const isInteractive = Boolean(
-        target && target.closest && target.closest('a, button, [data-interactive="true"]')
+        target && target.closest && target.closest('a, button, input, textarea, [data-interactive="true"]')
       );
-      setActive(isInteractive);
+
+      if (isInteractive) {
+        box.style.width = '34px';
+        box.style.height = '34px';
+        box.style.borderRadius = '50%';
+        box.style.borderColor = '#74C1BA';
+      } else {
+        box.style.width = '20px';
+        box.style.height = '20px';
+        box.style.borderRadius = '0px';
+        box.style.borderColor = 'rgba(242,241,236,0.5)';
+      }
     };
-    const onLeave = () => setVisible(false);
+
+    const onLeave = () => {
+      wrap.style.opacity = '0';
+    };
 
     window.addEventListener('mousemove', onMove, { passive: true });
     document.addEventListener('mouseleave', onLeave);
@@ -29,28 +52,29 @@ export default function CrosshairCursor() {
     };
   }, []);
 
-  if (!visible) return null;
-
   return (
     <div
+      ref={wrapRef}
       aria-hidden="true"
       className="crosshair-hud"
       style={{
         position: 'fixed',
-        left: pos.x,
-        top: pos.y,
-        transform: 'translate(-50%, -50%)',
+        left: 0,
+        top: 0,
+        opacity: 0,
         pointerEvents: 'none',
         zIndex: 9999,
+        willChange: 'transform',
       }}
     >
       <div
+        ref={boxRef}
         style={{
-          width: active ? 34 : 20,
-          height: active ? 34 : 20,
-          border: `1px solid ${active ? '#74C1BA' : 'rgba(242,241,236,0.45)'}`,
-          borderRadius: active ? '50%' : '0px',
-          transition: 'width 0.16s ease, height 0.16s ease, border-radius 0.16s ease, border-color 0.16s ease',
+          width: 20,
+          height: 20,
+          border: '1px solid rgba(242,241,236,0.5)',
+          borderRadius: '0px',
+          transition: 'width 0.14s ease, height 0.14s ease, border-radius 0.14s ease, border-color 0.14s ease',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -65,17 +89,18 @@ export default function CrosshairCursor() {
         />
       </div>
       <div
+        ref={coordsRef}
         style={{
           position: 'absolute',
           left: 22,
           top: -8,
           fontFamily: 'var(--font-mono)',
           fontSize: '0.62rem',
-          color: 'rgba(242,241,236,0.48)',
+          color: 'rgba(242,241,236,0.55)',
           whiteSpace: 'nowrap',
         }}
       >
-        {Math.round(pos.x)},{Math.round(pos.y)}
+        0,0
       </div>
       <style>{`
         @media (pointer: coarse) {
